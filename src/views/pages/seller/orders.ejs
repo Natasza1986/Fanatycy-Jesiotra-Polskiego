@@ -1,0 +1,7 @@
+<h2>Zamówienia na moje produkty</h2>
+<% orders.forEach(o => { %>
+  <section class="card"><h3><%= o.customerEmail %> - <%= o.createdAt.toLocaleString('pl-PL') %></h3>
+    <ul><% o.items.filter(i => i.sellerId.toString() === sellerId).forEach(i => { %><li><%= i.name %> x <%= i.quantity %> - <%= (i.price * i.quantity).toFixed(2) %> zł</li><% }) %></ul>
+  </section>
+<% }) %>
+<% if (!orders.length) { %><p>Brak zamówień.</p><% } %>

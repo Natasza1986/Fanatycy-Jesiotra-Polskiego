@@ -1,0 +1,16 @@
+<h2>Koszyk</h2>
+<section class="card">
+  <% items.forEach(i => { %>
+    <div class="row">
+      <span><%= i.product.name %> x <%= i.quantity %> = <%= i.lineTotal.toFixed(2) %> zł</span>
+      <form method="POST" action="/customer/cart/<%= i.product._id %>/remove"><button>Usuń</button></form>
+    </div>
+  <% }) %>
+  <h3>Razem: <%= total.toFixed(2) %> zł</h3>
+  <% if (items.length) { %>
+    <form method="POST" action="/customer/order">
+      <label>Adres dostawy - szyfrowany w bazie<textarea name="address" required></textarea></label>
+      <button>Złóż zamówienie</button>
+    </form>
+  <% } else { %><p>Koszyk jest pusty.</p><% } %>
+</section>

@@ -1,0 +1,12 @@
+<section class="card narrow">
+  <h2>Rejestracja</h2>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form method="POST" action="/auth/register">
+    <label>Imię / nazwa<input name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Hasło<input type="password" name="password" required></label>
+    <label>Adres - szyfrowany w bazie<textarea name="address" required></textarea></label>
+    <p class="muted">Nowe konto jest tworzone jako klient. Rolę może zmienić tylko administrator.</p>
+    <button>Zarejestruj</button>
+  </form>
+</section>

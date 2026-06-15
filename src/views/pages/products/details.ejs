@@ -1,0 +1,64 @@
+<section class="card">
+  <h2><%= product.name %></h2>
+<img
+  src="<%= product.image %>"
+  alt="<%= product.name %>"
+  class="product-details-image">  
+  <p>Kategoria: <%= product.category %></p>
+  <p><%= product.description %></p>
+  <p><strong><%= Number(product.price).toFixed(2) %> zł</strong></p>
+
+  <% if (user && user.role === 'customer') { %>
+    <form method="POST" action="/customer/cart/<%= product._id %>">
+      <button>Dodaj do koszyka</button>
+    </form>
+  <% } %>
+</section>
+
+<section class="card">
+  <h3>Opinie</h3>
+
+  <% reviews.forEach(r => { %>
+    <div class="review">
+      <p>
+        <strong>
+          <% for (let i = 0; i < Number(r.rating); i++) { %>
+            🐟
+          <% } %>
+        </strong>
+      </p>
+      <p><%= r.comment %></p>
+      <small><%= r.customerEmail %></small>
+    </div>
+  <% }) %>
+
+  <% if (!reviews.length) { %>
+    <p>Brak opinii.</p>
+  <% } %>
+
+  <% if (user && user.role === 'customer') { %>
+    <form method="POST" action="/customer/reviews/<%= product._id %>">
+      <label>
+        Ocena
+        <select name="rating" required>
+          <option value="5">🐟🐟🐟🐟🐟</option>
+          <option value="4">🐟🐟🐟🐟</option>
+          <option value="3">🐟🐟🐟</option>
+          <option value="2">🐟🐟</option>
+          <option value="1">🐟</option>
+        </select>
+      </label>
+
+      <label>
+        Recenzja
+        <textarea name="comment" required></textarea>
+      </label>
+
+      <button>Dodaj opinię</button>
+    </form>
+  <% } %>
+
+  <% if (user && user.role !== 'customer') { %>
+    <p><em>Tylko klienci mogą dodawać opinie.</em></p>
+  <% } %>
+</section>

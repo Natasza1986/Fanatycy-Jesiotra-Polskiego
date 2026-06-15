@@ -1,0 +1,5 @@
+<h2>Opinie klientów</h2>
+<% reviews.forEach(r => { %>
+  <section class="card"><strong><%= r.rating %>/5</strong> - <%= r.comment %><br><small><%= r.customerEmail %></small></section>
+<% }) %>
+<% if (!reviews.length) { %><p>Brak opinii.</p><% } %>

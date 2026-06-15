@@ -1,0 +1,11 @@
+<section class="card narrow">
+  <h2><%= product._id ? 'Edytuj produkt' : 'Dodaj produkt' %></h2>
+  <form method="POST" action="<%= action %>">
+    <label>Nazwa<input name="name" value="<%= product.name || '' %>" required></label>
+    <label>Kategoria<input name="category" value="<%= product.category || '' %>" required></label>
+    <label>Cena<input type="number" step="0.01" min="0" name="price" value="<%= product.price || '' %>" required></label>
+    <label>URL obrazka<input name="imageUrl" value="<%= product.imageUrl || '' %>"></label>
+    <label>Opis<textarea name="description" required><%= product.description || '' %></textarea></label>
+    <button>Zapisz</button>
+  </form>
+</section>

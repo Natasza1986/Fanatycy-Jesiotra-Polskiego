@@ -1,0 +1,14 @@
+const router = require('express').Router();
+const c = require('../controllers/sellerController');
+const requireLogin = require('../middleware/requireLogin');
+const requireRole = require('../middleware/requireRole');
+router.use(requireLogin, requireRole('seller'));
+router.get('/products', c.products);
+router.get('/products/new', c.newProductForm);
+router.post('/products', c.createProduct);
+router.get('/products/:id/edit', c.editProductForm);
+router.post('/products/:id/edit', c.updateProduct);
+router.post('/products/:id/delete', c.deleteProduct);
+router.get('/orders', c.orders);
+router.get('/reviews', c.reviews);
+module.exports = router;

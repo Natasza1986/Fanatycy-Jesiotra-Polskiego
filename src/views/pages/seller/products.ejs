@@ -1,0 +1,10 @@
+<h2>Moje oferty</h2>
+<p><a class="button" href="/seller/products/new">Dodaj produkt</a></p>
+<% products.forEach(p => { %>
+  <section class="card row">
+    <span><strong><%= p.name %></strong> - <%= p.price.toFixed(2) %> zł</span>
+    <span><a href="/seller/products/<%= p._id %>/edit">Edytuj</a></span>
+    <form method="POST" action="/seller/products/<%= p._id %>/delete"><button>Usuń</button></form>
+  </section>
+<% }) %>
+<% if (!products.length) { %><p>Nie masz ofert.</p><% } %>

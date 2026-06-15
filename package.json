@@ -1,0 +1,22 @@
+{
+  "name": "portal-aukcyjny",
+  "version": "1.0.0",
+  "description": "Portal aukcyjny w Node.js, Express, EJS i MongoDB",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node src/app.js",
+    "key": "node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"",
+    "salt": "node -e \"console.log(require('crypto').randomBytes(16).toString('hex'))\""
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.2",
+    "mongodb": "^7.0.0"
+  }
+}

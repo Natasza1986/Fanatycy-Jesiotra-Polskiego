@@ -1,0 +1,60 @@
+<h2>Panel administratora</h2>
+
+<section class="card" id="users">
+  <h3>Użytkownicy</h3>
+  <% users.forEach(u => { %>
+    <div class="row">
+      <span><strong><%= u.email %></strong> - <%= u.name %></span>
+      <form method="POST" action="/admin/users/<%= u._id %>/role">
+        <select name="role">
+          <% roles.forEach(r => { %><option value="<%= r %>" <%= u.role === r ? 'selected' : '' %>><%= r %></option><% }) %>
+        </select>
+        <button>Zmień rolę</button><br><br>
+      </form>
+      <% if (u._id.toString() !== user.id) { %>
+        <form method="POST" action="/admin/users/<%= u._id %>/delete"><button>Usuń</button></form><br><br>C
+      <% } %>
+    </div>
+  <% }) %>
+</section>
+
+<section class="card" id="products">
+  <h3>Wszystkie produkty</h3>
+  <p><a class="button" href="/admin/products/new">Dodaj produkt jako admin</a></p>
+  <% products.forEach(p => { %>
+    <div class="row">
+      <span><strong><%= p.name %></strong> - <%= p.price.toFixed(2) %> zł <small>(<%= p.sellerEmail || 'brak sprzedawcy' %>)</small></span>
+      <a href="/admin/products/<%= p._id %>/edit">Edytuj</a>
+      <form method="POST" action="/admin/products/<%= p._id %>/delete"><button>Usuń</button></form>
+    </div>
+  <% }) %>
+  <% if (!products.length) { %><p>Brak produktów.</p><% } %>
+</section>
+
+<section class="card" id="orders">
+  <h3>Wszystkie zamówienia</h3>
+  <% orders.forEach(o => { %>
+    <div class="row">
+      <span><strong><%= o.customerEmail %></strong> - <%= o.total.toFixed(2) %> zł - <%= o.status || 'nowe' %></span>
+      <form method="POST" action="/admin/orders/<%= o._id %>/status">
+        <select name="status">
+          <% statuses.forEach(s => { %><option value="<%= s %>" <%= (o.status || 'nowe') === s ? 'selected' : '' %>><%= s %></option><% }) %>
+        </select>
+        <button>Zmień status</button>
+      </form>
+      <form method="POST" action="/admin/orders/<%= o._id %>/delete"><button>Usuń</button></form>
+    </div>
+  <% }) %>
+  <% if (!orders.length) { %><p>Brak zamówień.</p><% } %>
+</section>
+
+<section class="card" id="reviews">
+  <h3>Wszystkie opinie</h3>
+  <% reviews.forEach(r => { %>
+    <div class="row">
+      <span><strong><%= r.rating %>/5</strong> - <%= r.comment %> <small>(<%= r.customerEmail %>)</small></span>
+      <form method="POST" action="/admin/reviews/<%= r._id %>/delete"><button>Usuń</button></form>
+    </div>
+  <% }) %>
+  <% if (!reviews.length) { %><p>Brak opinii.</p><% } %>
+</section>

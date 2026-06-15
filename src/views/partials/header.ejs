@@ -1,0 +1,25 @@
+<header class="topbar">
+  <a class="logo" href="/products">Fanatycy Jesiotra Polskiego</a>
+  <nav>
+    <a href="/products">Produkty</a>
+    <% if (user && user.role === 'customer') { %>
+      <a href="/customer/cart">Koszyk</a>
+      <a href="/customer/orders">Moje zamówienia</a>
+    <% } %>
+    <% if (user && user.role === 'seller') { %>
+      <a href="/seller/products">Moje oferty</a>
+      <a href="/seller/orders">Zamówienia</a>
+      <a href="/seller/reviews">Opinie</a>
+    <% } %>
+    <% if (user && user.role === 'admin') { %>
+      <a href="/admin">Panel admina</a>
+    <% } %>
+    <% if (user) { %>
+      <span><%= user.email %> (<%= user.role === 'admin' ? 'admin' : (user.role === 'seller' ? 'sprzedawca' : 'klient') %>)</span>
+      <a href="/auth/logout">Wyloguj</a>
+    <% } else { %>
+      <a href="/auth/login">Logowanie</a>
+      <a href="/auth/register">Rejestracja</a>
+    <% } %>
+  </nav>
+</header>

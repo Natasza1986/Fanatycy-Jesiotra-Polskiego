@@ -1,0 +1,49 @@
+<h2>Produkty</h2>
+
+<form class="filters" method="GET" action="/products">
+  <input name="search" placeholder="Szukaj" value="<%= query.search || '' %>">
+
+  <select name="category">
+    <option value="">Wszystkie kategorie</option>
+    <option value="Wędki" <%= query.category === 'Wędki' ? 'selected' : '' %>>Wędki</option>
+    <option value="Kołowrotki" <%= query.category === 'Kołowrotki' ? 'selected' : '' %>>Kołowrotki</option>
+    <option value="Przynęty" <%= query.category === 'Przynęty' ? 'selected' : '' %>>Przynęty</option>
+    <option value="Zanęty" <%= query.category === 'Zanęty' ? 'selected' : '' %>>Zanęty</option>
+    <option value="Akcesoria" <%= query.category === 'Akcesoria' ? 'selected' : '' %>>Akcesoria</option>
+    <option value="Wyposażenie" <%= query.category === 'Wyposażenie' ? 'selected' : '' %>>Wyposażenie</option>
+    <option value="Elektronika" <%= query.category === 'Elektronika' ? 'selected' : '' %>>Elektronika</option>
+    <option value="Odzież" <%= query.category === 'Odzież' ? 'selected' : '' %>>Odzież</option>
+  </select>
+
+  <input type="number" step="0.01" name="minPrice" placeholder="Cena od" value="<%= query.minPrice || '' %>">
+  <input type="number" step="0.01" name="maxPrice" placeholder="Cena do" value="<%= query.maxPrice || '' %>">
+
+  <select name="sort">
+    <option value="new" <%= query.sort === 'new' ? 'selected' : '' %>>Najnowsze</option>
+    <option value="price_asc" <%= query.sort === 'price_asc' ? 'selected' : '' %>>Cena rosnąco</option>
+    <option value="price_desc" <%= query.sort === 'price_desc' ? 'selected' : '' %>>Cena malejąco</option>
+    <option value="name" <%= query.sort === 'name' ? 'selected' : '' %>>Nazwa</option>
+  </select>
+
+  <button>Filtruj</button>
+</form>
+
+<div class="grid">
+  <% products.forEach(p => { %>
+    <article class="card product">
+      <img
+        src="<%= p.image %>"
+        alt="<%= p.name %>"
+        class="product-card-image">
+      <h3><a href="/products/<%= p._id %>"><%= p.name %></a></h3>
+      <p>Kategoria: <%= p.category %></p>
+      <p>Sprzedawca: <strong><%= p.sellerName || 'Brak danych' %></strong></p>
+      <p><strong><%= Number(p.price).toFixed(2) %> zł</strong></p>
+      <p><%= p.description %></p>
+    </article>
+  <% }) %>
+</div>
+
+<% if (!products.length) { %>
+  <p>Brak produktów.</p>
+<% } %>
